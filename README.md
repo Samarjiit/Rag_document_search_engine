@@ -2,6 +2,10 @@
 
 An agentic Retrieval-Augmented Generation (RAG) system built with LangGraph, LangChain, and Streamlit. It ingests documents from URLs, indexes them in a FAISS vector store, and answers questions using a ReAct agent equipped with a retriever tool and Wikipedia fallback.
 
+## Demo
+
+<video src="rag_search_engine.webm" controls width="100%"></video>
+
 ## Features
 
 - **Document ingestion** — loads and chunks web pages from configurable URLs
@@ -22,14 +26,14 @@ User question
                     └──────────────┘
 ```
 
-| Component | Technology |
-|---|---|
-| LLM | OpenAI GPT-4o |
-| Embeddings | OpenAI `text-embedding-ada-002` |
-| Vector store | FAISS (in-memory) |
-| Orchestration | LangGraph `StateGraph` |
-| Agent | `langgraph.prebuilt.create_react_agent` |
-| UI | Streamlit |
+| Component     | Technology                              |
+| ------------- | --------------------------------------- |
+| LLM           | OpenAI GPT-4o                           |
+| Embeddings    | OpenAI `text-embedding-ada-002`         |
+| Vector store  | FAISS (in-memory)                       |
+| Orchestration | LangGraph `StateGraph`                  |
+| Agent         | `langgraph.prebuilt.create_react_agent` |
+| UI            | Streamlit                               |
 
 ## Project Structure
 
@@ -93,12 +97,12 @@ python main.py
 
 All settings are in `src/config/config.py`:
 
-| Setting | Default | Description |
-|---|---|---|
-| `LLM_MODEL` | `openai:gpt-4o` | LangChain model string |
-| `CHUNK_SIZE` | `500` | Document chunk size (tokens) |
-| `CHUNK_OVERLAP` | `50` | Overlap between chunks |
-| `DEFAULT_URLS` | Lilian Weng blog posts | URLs to ingest at startup |
+| Setting         | Default                | Description                  |
+| --------------- | ---------------------- | ---------------------------- |
+| `LLM_MODEL`     | `openai:gpt-4o`        | LangChain model string       |
+| `CHUNK_SIZE`    | `500`                  | Document chunk size (tokens) |
+| `CHUNK_OVERLAP` | `50`                   | Overlap between chunks       |
+| `DEFAULT_URLS`  | Lilian Weng blog posts | URLs to ingest at startup    |
 
 ## Requirements
 
